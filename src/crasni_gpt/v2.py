@@ -50,7 +50,7 @@ def get_batch(split):
     return x, y
 
 @torch.no_grad()
-def estimate_loss():
+def estimate_loss(model):
     out = {}
     model.eval()
     for split in ["train", "val"]:
@@ -186,31 +186,36 @@ class BigramLanguageModel(nn.Module):
             idx = torch.cat((idx, idx_next), dim=1) # (B, T+!)
         return idx
 
-model = BigramLanguageModel()
-m = model.to(device)
-# lr=3e-4 good, small model get away with larger
-optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
-for iter in range(max_iters):
+def main():
+    model = BigramLanguageModel()
+    m = model.to(device)
+    # lr=3e-4 good, small model get away with larger
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
-    if iter % eval_interval == 0:
-        losses = estimate_loss()
-        print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
+    for iter in range(max_iters):
 
-    xb, yb = get_batch("train")
+        if iter % eval_interval == 0:
+            losses = estimate_loss(model)
+            print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
 
-    logits, loss = model(xb, yb)
-    optimizer.zero_grad(set_to_none=True)
-    loss.backward()
-    optimizer.step()
+        xb, yb = get_batch("train")
 
-# save the final model weight
-timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-filename = f"weights-{timestamp}.pt"
-torch.save({"model": model.state_dict(), "chars": chars}, filename)
-print(f"Saved checkpoint to {filename}")
+        logits, loss = model(xb, yb)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        optimizer.step()
 
-# check out final result
-model.eval()
-context = torch.zeros((1, 1), dtype=torch.long, device=device)
-print(decode(model.generate(context, max_new_tokens=500)[0].tolist()))
+    # save the final model weight
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = f"weights-{timestamp}.pt"
+    torch.save({"model": model.state_dict(), "chars": chars}, filename)
+    print(f"Saved checkpoint to {filename}")
+
+    # check out final result
+    model.eval()
+    context = torch.zeros((1, 1), dtype=torch.long, device=device)
+    print(decode(model.generate(context, max_new_tokens=500)[0].tolist()))
+
+if __name__ == "__main__":
+    main()
