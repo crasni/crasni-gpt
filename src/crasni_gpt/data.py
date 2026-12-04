@@ -7,6 +7,7 @@ TINY_SHAKESPEARE_DATASET_URL = "https://raw.githubusercontent.com/karpathy/char-
 dataset_file = Path(DATASET_PATH)
 
 if not dataset_file.is_file():
+    dataset_file.parent.mkdir(parents=True, exist_ok=True)
     filename = wget.download(TINY_SHAKESPEARE_DATASET_URL, out=DATASET_PATH)
     print()
     print(f"{filename} downloaded successfully.")

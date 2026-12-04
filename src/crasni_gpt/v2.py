@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
@@ -202,7 +204,13 @@ for iter in range(max_iters):
     loss.backward()
     optimizer.step()
 
+# save the final model weight
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+filename = f"weights-{timestamp}.pt"
+torch.save({"model": model.state_dict(), "chars": chars}, filename)
+print(f"Saved checkpoint to {filename}")
+
 # check out final result
 model.eval()
 context = torch.zeros((1, 1), dtype=torch.long, device=device)
-print(decode(model.generate(context, max_new_tokens=400)[0].tolist()))
+print(decode(model.generate(context, max_new_tokens=500)[0].tolist()))
