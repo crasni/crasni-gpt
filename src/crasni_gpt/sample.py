@@ -3,7 +3,7 @@ from pathlib import Path
 
 import torch
 
-from crasni_gpt.v2 import BigramLanguageModel, chars, decode, device, encode
+from crasni_gpt.v2 import GPTLanguageModel, chars, decode, device, encode
 
 parser = argparse.ArgumentParser(description="CLI tool for interacting with crasni-gpt")
 parser.add_argument("model", type=Path, help="Path to the weights(.pt)")
@@ -27,7 +27,7 @@ checkpoint = torch.load(
 if checkpoint["chars"] != chars:
     raise ValueError("The checkpoint and data/input.txt use different vocabularies")
 
-model = BigramLanguageModel().to(device)
+model = GPTLanguageModel().to(device)
 model.load_state_dict(checkpoint["model"])
 model.eval()
 

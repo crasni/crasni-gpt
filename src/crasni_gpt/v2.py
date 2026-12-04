@@ -135,7 +135,7 @@ class Block(nn.Module):
         return x
 
 
-class BigramLanguageModel(nn.Module):
+class GPTLanguageModel(nn.Module):
 
     def __init__(self):
         super().__init__()
@@ -188,7 +188,7 @@ class BigramLanguageModel(nn.Module):
 
 
 def main():
-    model = BigramLanguageModel()
+    model = GPTLanguageModel()
     m = model.to(device)
     # lr=3e-4 good, small model get away with larger
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
