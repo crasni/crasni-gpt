@@ -9,5 +9,6 @@ wheels/
 # Virtual environments
 .venv
 
-# Downloaded dataset
-/data/input.txt
+# Datasets and model checkpoints
+/data/
+*.pt
