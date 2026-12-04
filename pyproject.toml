@@ -1,0 +1,20 @@
+[project]
+name = "crasni-gpt"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "crasni", email = "lucaslin99@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "wget>=3.2",
+]
+
+[project.scripts]
+crasni-gpt = "crasni_gpt:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"

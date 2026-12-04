@@ -1,0 +1,14 @@
+from pathlib import Path
+
+import wget
+
+DATASET_PATH = "./data/input.txt"
+TINY_SHAKESPEARE_DATASET_URL = "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+dataset_file = Path(DATASET_PATH)
+
+if not dataset_file.is_file():
+    filename = wget.download(TINY_SHAKESPEARE_DATASET_URL, out=DATASET_PATH)
+    print()
+    print(f"{filename} downloaded successfully.")
+else:
+    print(f"{DATASET_PATH} already exists.")
